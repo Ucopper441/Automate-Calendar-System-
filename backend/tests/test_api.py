@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,6 +11,7 @@ from shared.schema import Assessment
 
 client = TestClient(app)
 QUIZ1_ID = "00000000-0000-4000-8000-000000000001"
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 @pytest.fixture(autouse=True)
@@ -72,17 +74,24 @@ def test_patch_unknown_id_is_404():
     assert r.status_code == 404
 
 
-def test_upload_returns_assessments():
-    files = [("files", ("plan.pdf", b"%PDF-fake", "application/pdf"))]
+def test_upload_returns_assessments(monkeypatch):
+    monkeypatch.setenv("ASSESSMENT_EXTRACTOR", "local")
+    files = [("files", ("plan.pdf", (FIXTURES / "synthetic_teaching_plan.pdf").read_bytes(), "application/pdf"))]
     r = client.post("/upload", files=files)
     assert r.status_code == 200
-    assert len(r.json()) == 15
+    rows = r.json()
+    assert [(a["title"], a["date"]) for a in rows] == [
+        ("Quiz 1", None), ("Assignment", None), ("Lab Test", "2027-01-14"), ("Project", None)
+    ]
+    assert rows[-1]["week_end"] == 8
+    assert rows[-1]["event"] == "release"
 
 
 def test_upload_calendar_sets_semester():
-    r = client.post("/calendar", files={"file": ("cal.pdf", b"%PDF-fake", "application/pdf")})
+    calendar = (FIXTURES / "synthetic_calendar.pdf").read_bytes()
+    r = client.post("/calendar", files={"file": ("cal.pdf", calendar, "application/pdf")})
     assert r.status_code == 200
-    assert r.json() == {"week1_start": "2026-10-05", "break_weeks": [8]}
+    assert r.json() == {"week1_start": "2026-10-26", "break_weeks": [2]}
 
 
 def test_exports():
