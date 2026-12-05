@@ -1,0 +1,17 @@
+[
+  {"id": "00000000-0000-4000-8000-000000000001", "subject_code": "CSE6214", "title": "Quiz 1", "type": "quiz", "event": "due", "week_start": 4, "week_end": null, "date": null, "weightage": 5, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000002", "subject_code": "CSE6214", "title": "Assignment 1", "type": "assignment", "event": "release", "week_start": 3, "week_end": null, "date": null, "weightage": 15, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000003", "subject_code": "CSE6214", "title": "Assignment 1", "type": "assignment", "event": "due", "week_start": 7, "week_end": null, "date": null, "weightage": 15, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000004", "subject_code": "CSE6214", "title": "Midterm Test", "type": "test", "event": "due", "week_start": 9, "week_end": null, "date": null, "weightage": 20, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000005", "subject_code": "CSE6214", "title": "Final Exam", "type": "final", "event": "due", "week_start": 15, "week_end": null, "date": null, "weightage": 60, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000006", "subject_code": "CSE6224", "title": "Lab Test 1", "type": "test", "event": "due", "week_start": 6, "week_end": null, "date": null, "weightage": 10, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000007", "subject_code": "CSE6224", "title": "Group Project", "type": "project", "event": "release", "week_start": 2, "week_end": null, "date": null, "weightage": 30, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000008", "subject_code": "CSE6224", "title": "Group Project", "type": "project", "event": "due", "week_start": 7, "week_end": 8, "date": null, "weightage": 30, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000009", "subject_code": "CSE6224", "title": "Final Exam", "type": "final", "event": "due", "week_start": 15, "week_end": null, "date": null, "weightage": 40, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000010", "subject_code": "CMT6224", "title": "Quiz 1", "type": "quiz", "event": "due", "week_start": 3, "week_end": null, "date": null, "weightage": 5, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000011", "subject_code": "CMT6224", "title": "Quiz 2", "type": "quiz", "event": "due", "week_start": 10, "week_end": null, "date": null, "weightage": null, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000012", "subject_code": "CMT6224", "title": "Assignment 1", "type": "assignment", "event": "due", "week_start": 9, "week_end": null, "date": null, "weightage": 20, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000013", "subject_code": "CMT6224", "title": "Final Exam", "type": "final", "event": "due", "week_start": 15, "week_end": null, "date": null, "weightage": 50, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000014", "subject_code": "LAE1113", "title": "Oral Presentation", "type": "assignment", "event": "due", "week_start": 9, "week_end": null, "date": null, "weightage": 20, "confirmed": false},
+  {"id": "00000000-0000-4000-8000-000000000015", "subject_code": "LAE1113", "title": "Essay", "type": "assignment", "event": "due", "week_start": 12, "week_end": null, "date": null, "weightage": 30, "confirmed": false}
+]
