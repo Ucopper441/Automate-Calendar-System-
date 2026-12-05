@@ -64,7 +64,7 @@ export default function ReviewPage() {
   const confirmedCount = rows.filter((r) => r.confirmed).length;
 
   return (
-    <main className="mx-auto max-w-7xl p-6">
+    <main className="mx-auto w-full min-w-0 max-w-7xl p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Review your assessments</h1>
