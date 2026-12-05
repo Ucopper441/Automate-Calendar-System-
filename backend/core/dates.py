@@ -24,10 +24,14 @@ def week_to_date(week: int, semester: Semester) -> date:
 
 
 def apply_dates(assessments: list[Assessment], semester: Optional[Semester]) -> list[Assessment]:
-    """Fill in `date` from week_end (or week_start). Leaves rows alone if there is no semester."""
-    if semester is None:
-        return assessments
+    """Fill in `week_monday` (for the weekly grid) from week_end, or week_start.
+
+    `date` is never touched: it stays None until a real date is known, and a date
+    the student entered is kept as-is. With no semester, week_monday is None.
+    """
     return [
-        a.model_copy(update={"date": week_to_date(a.week_end or a.week_start, semester)})
+        a.model_copy(update={
+            "week_monday": week_to_date(a.week_end or a.week_start, semester) if semester else None
+        })
         for a in assessments
     ]

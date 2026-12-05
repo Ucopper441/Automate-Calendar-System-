@@ -17,7 +17,12 @@ class Assessment(BaseModel):
     event: AssessmentEvent
     week_start: int  # teaching week, 1-14 (15+ for exam weeks)
     week_end: Optional[int] = None  # set for ranges like "Week 7-8"
-    date: Optional[Date] = None  # filled in by backend/core/dates.py
+    # Exact deadline. Only set when known (from the PDF or entered by the student);
+    # None means "sometime in that week". Reminders fire only for rows with a date.
+    date: Optional[Date] = None
+    # Monday of the assessment's week, computed by backend/core/dates.py on every read.
+    # For placing the row in the weekly grid only: never a deadline, not editable.
+    week_monday: Optional[Date] = None
     weightage: Optional[float] = None  # percent; None when the plan doesn't say
     confirmed: bool = False  # True once the student has reviewed the row
 
