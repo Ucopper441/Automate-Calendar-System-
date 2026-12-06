@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import PlannerHeader from "@/components/planner-header";
 import { getAssessments } from "@/lib/api";
 import type { Assessment } from "@/lib/types";
@@ -52,18 +53,18 @@ export default function CalendarPage() {
     <div className={shell.content}>
       <section className={styles.heading}>
         <div><small>MMU / Academic planner</small><h1>Semester <em>calendar.</em></h1></div>
-        <Link href="/review">Review assessments ↗</Link>
+        <Link href="/review">Review assessments <ArrowUpRight size={16} aria-hidden="true" focusable="false" /></Link>
       </section>
       {!rows ? <p role="status">{failed ? <>Calendar couldn’t load. <button onClick={() => {setFailed(false); setAttempt(attempt + 1);}}>Try again</button></> : "Loading calendar…"}</p> :
         <>
           {busy.length > 0 && <aside className={styles.pressure}>
             <strong>Heavy weeks</strong>
-            {busy.map(w => <button key={w} onClick={() => setPage(Math.floor((w - 1) / WEEKS_PER_PAGE))}>Week {w} · {counts[w - 1]} deadlines ↘</button>)}
+            {busy.map(w => <button key={w} onClick={() => setPage(Math.floor((w - 1) / WEEKS_PER_PAGE))}>Week {w} · {counts[w - 1]} deadlines <ArrowDownRight size={16} aria-hidden="true" focusable="false" /></button>)}
           </aside>}
           <section className={styles.schedule} aria-label="Calendar by subject">
             <div className={styles.toolbar}><h2 aria-live="polite">Weeks {visible[0]}–{visible[visible.length - 1]}</h2>
-              <div><button aria-label="Previous weeks" disabled={page === 0} onClick={() => setPage(page - 1)}>←</button>
-              <button aria-label="Next weeks" disabled={(page + 1) * WEEKS_PER_PAGE >= weeks.length} onClick={() => setPage(page + 1)}>→</button></div>
+              <div><button aria-label="Previous weeks" disabled={page === 0} onClick={() => setPage(page - 1)}><ArrowLeft size={16} aria-hidden="true" focusable="false" /></button>
+              <button aria-label="Next weeks" disabled={(page + 1) * WEEKS_PER_PAGE >= weeks.length} onClick={() => setPage(page + 1)}><ArrowRight size={16} aria-hidden="true" focusable="false" /></button></div>
             </div>
             <div key={page} className={styles.scroll} role="region" aria-label="Weekly assessment grid" tabIndex={0}>
               <table><thead><tr><th scope="col">Subject</th>{visible.map(w => <th key={w} scope="col" data-busy={counts[w - 1] >= 3}><small>Week</small> {String(w).padStart(2, "0")}</th>)}</tr></thead>

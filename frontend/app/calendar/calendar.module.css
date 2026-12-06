@@ -9,6 +9,7 @@
 .pressure strong {font:600 12px var(--mono)}
 .pressure button {font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .schedule {padding:30px 0 42px}
+.heading a svg,.pressure button svg,.toolbar button svg {display:inline-block;vertical-align:middle}
 .toolbar {margin-bottom:14px}
 .toolbar button {border:1px solid var(--ink);background:var(--paper);font:24px/1 var(--serif);width:42px;height:38px;cursor:pointer}
 .toolbar button+button {border-left:0}

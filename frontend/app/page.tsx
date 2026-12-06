@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import TeachingPlanUpload from "@/components/teaching-plan-upload";
 import PlannerHeader from "@/components/planner-header";
 import { useEffect, useState } from "react";
@@ -44,7 +45,7 @@ export default function Home() {
           <small>MMU / Academic planner</small>
           <h1>Semester <em>almanac.</em></h1>
           <p>Your assignments, releases and deadlines, week by week.</p>
-          <Link className={styles.coverLink} href="/calendar">Open calendar <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.coverLink} href="/calendar">Open calendar <ArrowUpRight size={16} aria-hidden="true" focusable="false" /></Link>
         </div>
         <div className={styles.print} aria-hidden="true"><i/><b/><span/></div>
       </section>
@@ -57,13 +58,13 @@ export default function Home() {
           <div className={styles.chart}>{weeks.map((w,i) => <button key={w} aria-label={`Week ${w}, ${counts[i]} deadlines`} aria-pressed={week === w} onClick={() => setWeek(week === w ? 0 : w)}>
             <span className={styles.plot}><i style={{height: `${Math.max(3, counts[i] / peak * 90)}%`}}/></span><span>{String(w).padStart(2,"0")}</span>
           </button>)}</div>
-          <div className={styles.legend}><span>Teaching week</span><span>■ &nbsp; Deadlines</span></div>
+          <div className={styles.legend}><span>Teaching week</span><span>Deadlines</span></div>
         </section>
         <div className={styles.lower}><section>
           <div className={styles.agendaHead}><h2>{week ? `Week ${week}` : "Assessment index"}</h2>{week > 0 && <button onClick={() => setWeek(0)}>Show all weeks</button>}</div>
           {!agenda.length && <p className={styles.status}>No assessments in this view.</p>}
           <ul className={styles.list}>{agenda.map(item => <li key={item.id}><span className={styles.week}>{item.week_start ? `W${String(item.week_start).padStart(2,"0")}${item.week_end && item.week_end !== item.week_start ? `–${item.week_end}` : ""}` : "TBD"}</span><div><strong>{item.title}</strong><small>{item.subject_code}</small></div><span className={styles.event}>{item.event}{item.date ? ` · ${item.date}` : ""}</span></li>)}</ul>
-        </section><aside className={styles.review}><small>Assessment review</small><strong>{String(pending).padStart(2,"0")}</strong><p>{pending === 1 ? "entry needs confirmation." : "entries need confirmation."}</p><Link href="/review">Review assessments <span aria-hidden="true">↗</span></Link></aside></div>
+        </section><aside className={styles.review}><small>Assessment review</small><strong>{String(pending).padStart(2,"0")}</strong><p>{pending === 1 ? "entry needs confirmation." : "entries need confirmation."}</p><Link href="/review">Review assessments <ArrowUpRight size={16} aria-hidden="true" focusable="false" /></Link></aside></div>
       </>}
     </div>
   </main>;

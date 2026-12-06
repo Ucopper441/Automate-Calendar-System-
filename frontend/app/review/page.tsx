@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Check, Circle } from "lucide-react";
 import PlannerHeader from "@/components/planner-header";
 import { getAssessments, updateAssessment } from "@/lib/api";
 import type { Assessment, AssessmentType, AssessmentEvent } from "@/lib/types";
@@ -60,7 +61,7 @@ export default function ReviewPage() {
     <PlannerHeader current="Review" />
     <div className={shell.content}>
       <section className={styles.hero}>
-        <div><h1>Assessment <em>review.</em></h1><p>Check the details from your teaching plans, then confirm each entry.</p><Link className={styles.uploadLink} href="/#teaching-plans">Upload teaching plans ↗</Link></div>
+        <div><h1>Assessment <em>review.</em></h1><p>Check the details from your teaching plans, then confirm each entry.</p><Link className={styles.uploadLink} href="/#teaching-plans">Upload teaching plans <ArrowUpRight size={16} aria-hidden="true" focusable="false" /></Link></div>
         {rows && <div className={styles.progress}>
           <span aria-live="polite"><b>{confirmed}</b> / {items.length} confirmed</span>
           <progress aria-label="Confirmation progress" value={confirmed} max={items.length || 1} />
@@ -78,12 +79,12 @@ export default function ReviewPage() {
             {items.filter(item => item.subject_code === subject).map(item => <button key={item.id}
               aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}>
               <span>{item.title || "Untitled assessment"}<small>{item.event}</small></span>
-              <span aria-label={item.confirmed ? "Confirmed" : "Pending"}>{item.confirmed ? "✓" : "○"}</span>
+              <span><span className="sr-only">{item.confirmed ? "Confirmed" : "Pending"}</span>{item.confirmed ? <Check size={16} aria-hidden="true" focusable="false" /> : <Circle size={16} aria-hidden="true" focusable="false" />}</span>
             </button>)}
           </div>)}</div>
         </section>
         <section aria-label="Assessment details" className={styles.sheet}>
-          <div className={styles.sheetHead}><small>{row.subject_code} / {row.event}</small><span>{row.confirmed ? "✓ Confirmed" : "Awaiting review"}</span></div>
+          <div className={styles.sheetHead}><small>{row.subject_code} / {row.event}</small><span>{row.confirmed ? <><Check size={16} aria-hidden="true" focusable="false" /> Confirmed</> : "Awaiting review"}</span></div>
           <h2>{row.title || "Untitled assessment"}</h2>
           <fieldset disabled={saving} className={styles.fields}>
             <label className={styles.wide}>Title<input value={row.title} onChange={e => edit({ title: e.target.value })} /></label>
