@@ -8,6 +8,8 @@ Tags: **[shared]** changes the contract (needs everyone's approval) · **[A]** f
 ---
 
 ## Unreleased: `week_monday` for week-only assessments
+
+- **[B]** Added local teaching-plan and calendar parsing, OCR for scans, optional Claude interpretation, and Excel/ICS exports. Install the updated backend requirements and Tesseract for scanned uploads. Set `MMU_TERM` to select a term from an annual calendar (default 2630). Set `ASSESSMENT_EXTRACTOR=claude` to send assessment cells to Anthropic. Times and date windows stay in event titles because the shared model stores one date.
 Branch: `hafiy/core-backend-calendar-exports` (by Hafiy, Person C)
 
 **Why:** Many teaching plans only say "Quiz 1, Week 4", with no exact day. Before this change the backend filled `date` with that week's Monday. That looked like a real deadline, set off reminders on the wrong day, and overwrote any date the student typed in.
