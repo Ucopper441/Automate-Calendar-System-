@@ -1,0 +1,99 @@
+.page {
+  --paper: #f7f4e9;
+  --ink: #1d302b;
+  --forest: #193e32;
+  --mint: #d8eac6;
+  --orange: #ff995b;
+  --rule: #c9cbbb;
+  --serif: "Baskerville Old Face", Baskerville, Constantia, Georgia, serif;
+  --mono: "Courier Prime", Consolas, monospace;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top right,#eeeada,transparent 60%),var(--paper);
+  font-family: "Gill Sans MT","Trebuchet MS",sans-serif;
+}
+.page a,.page button,.page select {transition: background-color .18s,color .18s;}
+.page :focus-visible {outline: 3px solid #ca5925; outline-offset: 3px;}
+.bar,.content {width: min(1200px,92%); margin: auto;}
+.bar,.bar nav,.chartHeading,.agendaHead,.legend,.review a,.coverLink {display:flex; align-items:center; justify-content:space-between;}
+.bar {min-height:76px; border-bottom:1px solid var(--ink);}
+.brand {display:flex;align-items:center;gap:9px;font: bold 32px/1 var(--serif);letter-spacing:-1.6px;}
+.brand span {color:#ad4c22;font: 36px/1 Georgia,serif;}
+.bar nav {gap:clamp(14px,3vw,46px);font-size:15px;}
+.bar nav a {padding:7px 0;border-bottom:2px solid transparent;}
+.bar nav a[aria-current],.bar nav a:hover {border-color:var(--ink);}
+.cover {position:relative;isolation:isolate;overflow:hidden;margin:26px 0 32px;background:var(--forest);color:var(--paper);display:grid;grid-template-columns:3fr 2fr;}
+.coverText {padding:clamp(28px,4.4vw,64px);z-index:1;}
+.page small,.legend,.week,.event,.chart button,.chartHeading label {font: 12px/1.45 var(--mono);letter-spacing:.05em;}
+.cover small,.review small,.legend,.week,.event {text-transform:uppercase;}
+.cover small {color:var(--mint);}
+.cover h1 {font:normal clamp(58px,7.3vw,108px)/.96 var(--serif);letter-spacing:-.065em;margin:27px 0 15px;}
+.cover h1 em {color:var(--mint);font-weight:normal;}
+.cover p {font-size:17px;max-width:36em;}
+.coverLink {background:var(--orange);color:var(--ink);width:fit-content;gap:25px;margin-top:26px;padding:11px 16px;font-weight:600;}
+.coverLink:hover {background:#ffd0a5;}
+.print {position:relative;overflow:hidden;align-self:stretch;background-color:#254b3b;background-image:linear-gradient(#aac19928 1px,transparent 1px),linear-gradient(90deg,#aac19928 1px,transparent 1px);background-size:24px 24px;border-left:1px solid #b8c9a849;}
+.print i {position:absolute;top:12%;right:14%;width:25%;aspect-ratio:1;border-radius:50%;background:var(--orange);}
+.print b,.print span {position:absolute;bottom:-75%;left:-55%;width:155%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,#254b3b 0 7px,#b7cda4 8px 9px);}
+.print span {bottom:-95%;left:23%;width:150%;background:repeating-radial-gradient(circle at center,#203e32 0 9px,#e2d7aa 10px 11px);}
+.page h2 {font: normal clamp(30px,3vw,45px)/1.12 var(--serif);letter-spacing:-.045em;}
+.chartHeading,.agendaHead {gap:12px; flex-wrap:wrap;}
+.chartHeading label {display:flex;align-items:center;gap:10px;}
+.chartHeading select {font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:8px;}
+.workload p {color:#526054;font-size:15px;margin:5px 0 14px;}
+.chart {display:flex;gap:3px;overflow-x:auto;}
+.chart button {min-width:32px;flex:1;text-align:center;cursor:pointer;padding:4px 2px;color:var(--ink);}
+.plot {height:60px;display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,var(--rule) 0 1px,transparent 1px 20px);margin-bottom:5px;}
+.plot i {width:55%;background:var(--forest);}
+.chart button:hover,.chart button[aria-pressed=true] {background:var(--mint);}
+.chart button[aria-pressed=true] i {background:#aa4826;}
+.chart button:focus-visible {outline-offset:-3px;}
+.legend {margin-top:4px;color:#526054;font-size:10px;}
+.lower {display:grid;grid-template-columns:2.2fr 1fr;gap:clamp(24px,5vw,72px);margin:30px 0 60px;padding-top:24px;border-top:2px solid var(--ink);align-items:start;}
+.list {margin:14px 0 0;padding:0;list-style:none;}
+.list li {display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--rule);}
+.list strong,.list small {display:block;}
+.list strong {font: 22px/1.2 var(--serif);overflow-wrap:anywhere;}
+.list small,.week,.event {color:#4e5d53;}
+.event {text-align:right;font-size:11px;}
+.review {padding:24px 26px;background:#e5e9d8;border-top:5px solid var(--forest);}
+.review strong {display:block;font:normal 70px/1 var(--serif);letter-spacing:-.06em;margin-top:16px;}
+.review a {margin-top:20px;padding-top:12px;border-top:1px solid #abb5a4;font-weight:bold;}
+.review a:hover,.agendaHead button:hover {color:#914020;}
+.agendaHead button,.status button {text-decoration:underline;cursor:pointer;}
+.status {padding:20px 0;}
+@media(prefers-reduced-motion:no-preference){
+  .cover,.workload,.lower {animation:arrive .45s ease-out both;}
+  .workload {animation-delay:.08s;} .lower {animation-delay:.16s;}
+  @keyframes arrive {from {opacity:0;transform:translateY(8px);}to {opacity:1;transform:none;}}
+}
+@media(max-width:760px){
+  .cover {grid-template-columns: 2fr 1fr;}
+  .cover h1 em {display:block;}
+  .print b,.print span {bottom:-10%;}
+  .lower {grid-template-columns:1fr;}
+  .review {grid-row:1;}
+}
+@media(max-width:480px){
+  .bar {min-height:62px;}
+  .brand {font-size:24px;gap:4px;} .brand span {font-size:26px;}
+  .bar nav {font-size:13px;gap:12px;}
+  .cover {grid-template-columns:1fr 52px;margin-top:16px;}
+  .coverText {padding:25px 20px;}
+  .print i {width:58px;right:-18px;}
+  .print b,.print span {width:230px;left:-140px;} .print span {left:-65px;bottom:-48%;}
+  .chartHeading label {font-size:11px;gap:4px;}
+  .list li {grid-template-columns:46px 1fr auto;gap:6px;}
+}
+
+.upload {display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border-block:1px solid var(--rule);border-left:4px solid var(--forest);background:#edf0e1;padding:20px clamp(16px,3vw,36px);margin-bottom:30px;scroll-margin:16px}
+.upload h2 {font-size:clamp(28px,3vw,38px)}
+.upload p {margin-top:4px}
+.upload form {display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.upload input {width:245px;max-width:100%;font-size:14px}
+.upload input::file-selector-button,.upload button {padding:9px 12px;cursor:pointer}
+.upload input::file-selector-button {border:1px solid var(--forest);margin-right:7px;background:var(--paper)}
+.upload button {color:var(--paper);background:var(--forest)}
+.upload button:disabled {opacity:.65;cursor:wait}
+.upload [role=status]:empty {display:none}
+.upload [role=status] {width:100%}
